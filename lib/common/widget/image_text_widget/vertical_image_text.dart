@@ -30,12 +30,20 @@ class UVerticalImageText extends StatelessWidget {
               Container(
                 height: 56,
                 width: 56,
-                padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.zero,
                 decoration: BoxDecoration(
                     color: backgroundColor ?? (dark ? UColors.black : UColors.white),
                     borderRadius: BorderRadius.circular(100)
                 ),
-                child: Center(child: Image(image: AssetImage(image), fit: BoxFit.cover)),),
+                child: ClipOval(
+                  child: Image(
+                    image: AssetImage(image),
+                    fit: BoxFit.cover,
+                    width: 56,
+                    height: 56,
+                  ),
+                ),
+              ),
 
               // Text
               SizedBox(height: USizes.spaceBtnItems / 2),

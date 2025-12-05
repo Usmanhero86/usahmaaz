@@ -10,7 +10,8 @@ class SuccessScreen extends StatelessWidget {
     required this.image,
     required this.title,
     required this.subtitle,
-    required this.onPressed});
+    required this.onPressed,
+  });
 
   final String image, title, subtitle;
   final VoidCallback onPressed;
@@ -21,33 +22,46 @@ class SuccessScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: USpacingStyle.paddingWithAppBarHeight * 2,
-        child: Column(
-          children: [
-            // Image
-            Image(image: AssetImage(image),
-                width: UHelperFunctions.screenWidth() * 0.6),
-            SizedBox(height: USizes.spaceBtnSections),
+          child: Column(
+            children: [
+              // Image
+              Image(
+                image: AssetImage(image),
+                width: UHelperFunctions.screenWidth(context) * 0.6,
+              ),
+              SizedBox(height: USizes.spaceBtnSections),
 
-            // Title and Subtitle
-            Text(title,
+              // Title and Subtitle
+              Text(
+                title,
                 style: Theme.of(context).textTheme.headlineMedium,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems),
-            Text('support@mataafasaha.com',
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: USizes.spaceBtnItems),
+              Text(
+                'support@mataafasaha.com',
                 style: Theme.of(context).textTheme.labelLarge,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems),
-            Text(subtitle,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: USizes.spaceBtnItems),
+              Text(
+                subtitle,
                 style: Theme.of(context).textTheme.labelMedium,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: USizes.spaceBtnItems),
 
-            // Button
-            SizedBox(width: double.infinity, child: ElevatedButton(
-                onPressed: onPressed,
-                child: Text(UText.uContinue))),
-          ],
-        ),),
+              // Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: onPressed,
+                  child: Text(UText.uContinue),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

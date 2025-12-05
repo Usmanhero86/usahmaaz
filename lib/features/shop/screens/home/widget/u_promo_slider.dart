@@ -1,11 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import '../../../../../../common/widget/custom_shapes/containers/circular_container.dart';
 import '../../../../../../common/widget/image/u_rounded_image.dart';
 import '../../../../../../utils/constants/colors.dart';
 import '../../../../../../utils/constants/sizes.dart';
-import '../../../controller/home_controller.dart';
+import '../../../../../../providers/home_provider.dart';
 
 class UPromoSlider extends StatelessWidget {
   const UPromoSlider({
@@ -21,42 +21,39 @@ class UPromoSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<HomeController>();
+    return Consumer<HomeProvider>(
+      builder: (context, provider, child) {
+        return Column(
+          children: [
+            SizedBox(height: height, child: _buildContent(context, provider)),
+            SizedBox(height: USizes.spaceBtnItems),
 
-    return Column(
-      children: [
-        // Use Expanded or SizedBox to constrain height
-        SizedBox(
-          height: height,
-          child: _buildContent(context, controller),
-        ),
-
-        SizedBox(height: USizes.spaceBtnItems),
-
-        // Page indicators (only show if we have banners)
-        if ((useApiImages && controller.hasBanners) ||
-            (!useApiImages && banners.isNotEmpty))
-          _buildPageIndicator(controller),
-      ],
+            // Page indicators
+            if ((useApiImages && provider.hasBanners) ||
+                (!useApiImages && banners.isNotEmpty))
+              _buildPageIndicator(provider),
+          ],
+        );
+      },
     );
   }
 
-  Widget _buildContent(BuildContext context, HomeController controller) {
+  Widget _buildContent(BuildContext context, HomeProvider provider) {
     // Show loading state
-    if (useApiImages && controller.isLoading.value) {
+    if (useApiImages && provider.isLoading) {
       return _buildLoadingState(context);
     }
     // Show error state
-    else if (useApiImages && controller.errorMessage.isNotEmpty) {
-      return _buildErrorState(context, controller);
+    else if (useApiImages && provider.errorMessage.isNotEmpty) {
+      return _buildErrorState(context, provider);
     }
     // Show API banners
-    else if (useApiImages && controller.hasBanners) {
-      return _buildCarousel(context, controller);
+    else if (useApiImages && provider.hasBanners) {
+      return _buildCarousel(context, provider);
     }
     // Show local banners
     else if (!useApiImages && banners.isNotEmpty) {
-      return _buildCarousel(context, controller);
+      return _buildCarousel(context, provider);
     }
     // No banners available
     else {
@@ -66,7 +63,7 @@ class UPromoSlider extends StatelessWidget {
 
   Widget _buildLoadingState(BuildContext context) {
     return Container(
-      width: double.infinity, // Take full width
+      width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(USizes.cardRadiusLg),
         color: Colors.grey[200],
@@ -74,12 +71,12 @@ class UPromoSlider extends StatelessWidget {
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min, // Prevent overflow
+          mainAxisSize: MainAxisSize.min,
           children: [
             CircularProgressIndicator(),
             SizedBox(height: USizes.spaceBtnItems),
             Text(
-              'Loading promotions...',
+              'Loading featured brands...',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
@@ -88,9 +85,9 @@ class UPromoSlider extends StatelessWidget {
     );
   }
 
-  Widget _buildErrorState(BuildContext context, HomeController controller) {
+  Widget _buildErrorState(BuildContext context, HomeProvider provider) {
     return Container(
-      width: double.infinity, // Take full width
+      width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(USizes.cardRadiusLg),
         color: Colors.orange[50],
@@ -98,21 +95,21 @@ class UPromoSlider extends StatelessWidget {
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min, // Prevent overflow
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.warning_amber, color: Colors.orange, size: 40),
             SizedBox(height: USizes.spaceBtnItems),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: USizes.defaultSpace),
               child: Text(
-                'Failed to load promotions',
+                'Failed to load featured brands',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),
             SizedBox(height: USizes.spaceBtnItems / 2),
             ElevatedButton(
-              onPressed: () => controller.refreshBanners(),
+              onPressed: () => provider.refreshBanners(),
               child: Text('Retry'),
             ),
           ],
@@ -123,7 +120,7 @@ class UPromoSlider extends StatelessWidget {
 
   Widget _buildEmptyState(BuildContext context) {
     return Container(
-      width: double.infinity, // Take full width
+      width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(USizes.cardRadiusLg),
         color: Colors.grey[100],
@@ -132,21 +129,19 @@ class UPromoSlider extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: USizes.defaultSpace),
           child: Text(
-            'No promotions available',
+            'No featured brands available',
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildCarousel(BuildContext context, HomeController controller) {
-    final carouselBanners = useApiImages
-        ? controller.promoBanners
-        : banners;
+  Widget _buildCarousel(BuildContext context, HomeProvider provider) {
+    final carouselBanners = useApiImages ? provider.promoBanners : banners;
 
     return CarouselSlider(
       options: CarouselOptions(
@@ -157,42 +152,71 @@ class UPromoSlider extends StatelessWidget {
         autoPlayCurve: Curves.fastOutSlowIn,
         enlargeCenterPage: true,
         onPageChanged: (index, reason) {
-          controller.updatePageIndicator(index);
+          provider.updatePageIndicator(index);
         },
       ),
-      items: carouselBanners.map((url) => Container(
-        width: double.infinity, // Ensure full width
-        child: URoundedImage(
-          imageUrl: url,
-          isNetworkImage: useApiImages || url.startsWith('http'),
-          applyImageRadius: true,
-          fit: BoxFit.cover,
-        ),
-      )).toList(),
+      items: carouselBanners
+          .map(
+            (imagePath) => SizedBox(
+              width: double.infinity,
+              child: _buildCarouselItem(imagePath),
+            ),
+          )
+          .toList(),
     );
   }
 
-  Widget _buildPageIndicator(HomeController controller) {
-    final indicatorCount = useApiImages
-        ? controller.bannerCount
-        : banners.length;
+  Widget _buildCarouselItem(String imagePath) {
+    final isNetworkImage = imagePath.startsWith('http');
+    final isAssetImage = imagePath.startsWith('assets/');
+
+    if (isNetworkImage) {
+      return URoundedImage(
+        imageUrl: imagePath,
+        isNetworkImage: true,
+        applyImageRadius: true,
+        fit: BoxFit.cover,
+      );
+    } else if (isAssetImage) {
+      return URoundedImage(
+        imageUrl: imagePath,
+        isNetworkImage: false,
+        applyImageRadius: true,
+        fit: BoxFit.cover,
+      );
+    } else {
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(USizes.cardRadiusLg),
+          color: Colors.grey[300],
+        ),
+        child: Center(
+          child: Text(
+            'Invalid Image',
+            style: TextStyle(color: Colors.grey[600]),
+          ),
+        ),
+      );
+    }
+  }
+
+  Widget _buildPageIndicator(HomeProvider provider) {
+    final indicatorCount = useApiImages ? provider.bannerCount : banners.length;
 
     return Center(
-      child: Obx(
-            () => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (int i = 0; i < indicatorCount; i++)
-              UCircularContainer(
-                width: 20,
-                height: 4,
-                margin: EdgeInsets.only(right: 10),
-                backgroundColor: controller.carouselCurrentIndex.value == i
-                    ? UColors.primaryColor
-                    : UColors.grey,
-              ),
-          ],
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = 0; i < indicatorCount; i++)
+            UCircularContainer(
+              width: 20,
+              height: 4,
+              margin: EdgeInsets.only(right: 10),
+              backgroundColor: provider.carouselCurrentIndex == i
+                  ? UColors.primaryColor
+                  : UColors.grey,
+            ),
+        ],
       ),
     );
   }

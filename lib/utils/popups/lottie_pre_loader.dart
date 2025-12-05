@@ -57,4 +57,5 @@ class _LottiePreLoaderState extends State<LottiePreLoader> {
       ],
     );
   }
+
 }

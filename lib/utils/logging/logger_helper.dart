@@ -1,26 +1,24 @@
-import 'package:logger/logger.dart';
+import '../../services/logging_service.dart';
 
-class ULoggerHelper{
+/// Legacy logger helper - now delegates to LoggingService
+/// This maintains backward compatibility with existing code
+@Deprecated('Use LoggingService instead')
+class ULoggerHelper {
+  ULoggerHelper._();
 
-  static final Logger _logger = Logger(
-printer: PrettyPrinter(),
-//Customize the log levels based on your needs
-level: Level.debug,
-  );
-
-  static void debug(String message){
-    _logger.d(message);
+  static void debug(String message) {
+    LoggingService.debug(message);
   }
 
-  static void info(String message){
-    _logger.i(message);
+  static void info(String message) {
+    LoggingService.info(message);
   }
 
-  static void waring(String message){
-    _logger.w(message);
+  static void warning(String message) {
+    LoggingService.warning(message);
   }
 
-  static void error(String message, [dynamic error]){
-    _logger.e(message, error: error, stackTrace: StackTrace.current);
+  static void error(String message, [dynamic error]) {
+    LoggingService.error(message, error);
   }
 }

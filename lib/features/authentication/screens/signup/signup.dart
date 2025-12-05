@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:usahmaaz/features/authentication/screens/signup/widget/signup_form.dart';
 import '../../../../common/widget/login_signup/u_form_divider.dart';
 import '../../../../common/widget/login_signup/u_social_button.dart';
@@ -14,32 +13,33 @@ class Signup extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
-        child: Padding(padding: EdgeInsets.all(USizes.defaultSpace),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Title
-            Text(UText.signupTitle, style: Theme.of(context).textTheme.headlineMedium),
-            SizedBox(height: USizes.spaceBtnItems),
-            
-            // Form
-            USignupForm(),
-            SizedBox(height: USizes.spaceBtnSections),
+        child: Padding(
+          padding: const EdgeInsets.all(USizes.defaultSpace),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Title
+              Text(
+                UText.signupTitle,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: USizes.spaceBtnItems),
 
-            // Divider
-            UFormDivider(dividerText: UText.orSignUpWith.capitalize!),
+              // Form
+              const USignupForm(),
+              const SizedBox(height: USizes.spaceBtnSections),
 
-            SizedBox(height: USizes.spaceBtnSections),
+              // Divider
+              UFormDivider(dividerText: UText.orSignUpWith.toUpperCase()),
 
-            // Social Buttons
-            USocialButton()
-            
-          ],
-        ),
+              const SizedBox(height: USizes.spaceBtnSections),
+
+              // Social Buttons
+              const USocialButton(),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-
-

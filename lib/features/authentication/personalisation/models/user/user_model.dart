@@ -16,16 +16,15 @@ class UserModel {
     required this.createdAt,
   });
 
-  // -- Keep those values final which you do not want to update
-
+  // -- Make id final since it shouldn't change
   @JsonKey(name: 'id')
-  final String id;
+  String id;
 
   @JsonKey(name: 'userName')
-  final String userName;
+  String userName; // Changed to mutable
 
   @JsonKey(name: 'email')
-  final String email;
+  String email; // Changed to mutable
 
   @JsonKey(name: 'firstName')
   String firstName;
@@ -40,11 +39,10 @@ class UserModel {
   String profilePicture;
 
   @JsonKey(name: 'role')
-  final String role;
+  String role; // Changed to mutable
 
   @JsonKey(name: 'createdAt')
-  final String createdAt;
-
+  final String createdAt; // Keep final - should not change
 
   //-- Helper Function to get the full Name
   String get fullName => "$firstName $lastName";
@@ -53,11 +51,11 @@ class UserModel {
   String get formattedPhoneNo => UFormatter.formatPhoneNumber(phoneNumber);
 
   // ---Static function to split full Name into first and last name
-  static List<String> nameParts(String fullName) => fullName.split(" "); // Fixed: split by space
+  static List<String> nameParts(String fullName) => fullName.split(" ");
 
   //---- static function to generate a username from the full name
   static String generateUsername(String fullName) {
-    List<String> nameParts = fullName.split(' '); // Fixed: split by space
+    List<String> nameParts = fullName.split(' ');
     String firstName = nameParts[0].toLowerCase();
     String lastName = nameParts.length > 1 ? nameParts[1].toLowerCase() : "";
 
@@ -78,7 +76,6 @@ class UserModel {
     role: '',
     createdAt: '',
   );
-
 
   // JSON Serialization methods
   factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);

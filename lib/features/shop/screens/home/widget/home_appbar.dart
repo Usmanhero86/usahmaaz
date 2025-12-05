@@ -6,9 +6,7 @@ import '../../../../../../utils/constants/colors.dart';
 import '../../../../../../utils/constants/text_strings.dart';
 
 class UHomeAppBar extends StatelessWidget {
-  const UHomeAppBar({
-    super.key,
-  });
+  const UHomeAppBar({super.key});
 
   String _getUserName() {
     final storage = GetStorage();
@@ -80,22 +78,19 @@ class UHomeAppBar extends StatelessWidget {
         children: [
           Text(
             UText.homeAppbarTitle,
-            style: Theme.of(context).textTheme.labelMedium?.apply(
-                color: UColors.grey),
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.apply(color: UColors.grey),
           ),
           Text(
             userName,
-            style: Theme.of(context).textTheme.headlineSmall?.apply(
-                color: UColors.white),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.apply(color: UColors.white),
           ),
         ],
       ),
-      actions: [
-        UCartCounterIcon(
-          onPressed: () {},
-          iconColor: UColors.white,
-        ),
-      ],
+      actions: [UCartCounterIcon(iconColor: UColors.white)],
     );
   }
 }

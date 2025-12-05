@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:usahmaaz/features/authentication/screens/forgotpassword_configuration/reset_password.dart';
 import '../../../../utils/constants/sizes.dart';
@@ -13,34 +12,44 @@ class ForgotPassword extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Padding(
-        padding: EdgeInsets.all(USizes.defaultSpace),
+        padding: const EdgeInsets.all(USizes.defaultSpace),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Headings
-            Text(UText.forgotPasswordTitle,
-                style: Theme.of(context).textTheme.headlineMedium),
-            SizedBox(height: USizes.spaceBtnItems),
-            Text(UText.forgotPasswordSubTitle,
-                style: Theme.of(context).textTheme.labelMedium,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems * 2),
+            Text(
+              UText.forgotPasswordTitle,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: USizes.spaceBtnItems),
+            Text(
+              UText.forgotPasswordSubTitle,
+              style: Theme.of(context).textTheme.labelMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: USizes.spaceBtnItems * 2),
 
             // Text Fields
             TextField(
               decoration: InputDecoration(
                 labelText: UText.email,
-                prefixIcon: Icon(Iconsax.direct_right)
+                prefixIcon: Icon(Iconsax.direct_right),
               ),
             ),
 
-            SizedBox(height: USizes.spaceBtnSections),
+            const SizedBox(height: USizes.spaceBtnSections),
 
             // Submit Buttons
-            SizedBox( width: double.infinity,
-                child: ElevatedButton(onPressed: ()=> Get.off(()=> ResetPassword()),
-                    child: Text(UText.submit))),
-
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ResetPassword()),
+                ),
+                child: Text(UText.submit),
+              ),
+            ),
           ],
         ),
       ),

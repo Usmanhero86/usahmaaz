@@ -1,27 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:usahmaaz/common/widget/image/u_rounded_image.dart';
 import 'package:usahmaaz/utils/constants/sizes.dart';
 import '../../../../../common/widget/custom_shapes/containers/u_rounded_container.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/helpers/helper_functions.dart';
-import '../../../controller/product_image_controller.dart';
+import '../../../../../providers/product_image_provider.dart';
 
 class UProductImageSlider extends StatelessWidget {
-  const UProductImageSlider({
-    super.key,
-    required this.images,
-  });
+  const UProductImageSlider({super.key, required this.images});
 
   final List<String> images;
 
   @override
   Widget build(BuildContext context) {
     final dark = UHelperFunctions.isDarkMode(context);
-    final controller = Get.find<ProductImageController>();
 
     return URoundedContainer(
-      backgroundColor: dark ? UColors.darkGrey : UColors.light,
+      backgroundColor: dark ? UColors.white : UColors.white,
       child: Column(
         children: [
           // Big Image
@@ -30,9 +26,9 @@ class UProductImageSlider extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.all(USizes.productImageRadius * 2),
               child: Center(
-                child: Obx(
-                      () {
-                    final imageIndex = controller.selectedProductImage.value;
+                child: Consumer<ProductImageProvider>(
+                  builder: (context, controller, child) {
+                    final imageIndex = controller.selectedProductImage;
                     final imageUrl = images.isNotEmpty
                         ? images[imageIndex]
                         : 'assets/images/default_product.jpg';
@@ -58,19 +54,20 @@ class UProductImageSlider extends StatelessWidget {
             SizedBox(
               height: 80,
               child: Padding(
-                padding:  EdgeInsets.only(bottom: USizes.defaultSpace),
+                padding: EdgeInsets.only(bottom: USizes.defaultSpace),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
                   itemCount: images.length,
-                  separatorBuilder: (_, __) =>  SizedBox(width: USizes.spaceBtnItems),
-                  itemBuilder: (_, index) => Obx(
-                        () => GestureDetector(
+                  separatorBuilder: (_, __) =>
+                      SizedBox(width: USizes.spaceBtnItems),
+                  itemBuilder: (_, index) => Consumer<ProductImageProvider>(
+                    builder: (context, controller, child) => GestureDetector(
                       onTap: () => controller.updateSelectedImage(index),
                       child: URoundedContainer(
                         width: 80,
                         backgroundColor: dark ? UColors.dark : UColors.white,
-                        padding:  EdgeInsets.all(USizes.sm),
+                        padding: EdgeInsets.all(USizes.sm),
                         child: URoundedImage(
                           imageUrl: images[index],
                           backgroundColor: dark ? UColors.dark : UColors.light,
@@ -86,6 +83,7 @@ class UProductImageSlider extends StatelessWidget {
       ),
     );
   }
+
   void _showImagePopup(BuildContext context, String imageUrl) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
@@ -120,7 +118,9 @@ class UProductImageSlider extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.black54,
-                    borderRadius: BorderRadius.circular(_calculateBorderRadius(screenWidth)),
+                    borderRadius: BorderRadius.circular(
+                      _calculateBorderRadius(screenWidth),
+                    ),
                   ),
                   child: IconButton(
                     icon: Icon(
@@ -128,7 +128,7 @@ class UProductImageSlider extends StatelessWidget {
                       color: Colors.white,
                       size: _calculateIconSize(screenWidth),
                     ),
-                    onPressed: () => Get.back(),
+                    onPressed: () => Navigator.pop(context),
                     padding: _calculateIconPadding(screenWidth),
                   ),
                 ),
@@ -144,14 +144,14 @@ class UProductImageSlider extends StatelessWidget {
                       _buildZoomControlButton(
                         context,
                         Icons.zoom_out,
-                            () => _zoomOut(),
+                        () => _zoomOut(),
                         screenWidth,
                       ),
                       SizedBox(width: _calculateSpace(screenWidth)),
                       _buildZoomControlButton(
                         context,
                         Icons.zoom_in,
-                            () => _zoomIn(),
+                        () => _zoomIn(),
                         screenWidth,
                       ),
                     ],
@@ -164,12 +164,12 @@ class UProductImageSlider extends StatelessWidget {
     );
   }
 
-// Responsive calculation methods
+  // Responsive calculation methods
   EdgeInsets _calculateDialogPadding(double screenWidth, double screenHeight) {
-    if (screenWidth < 350) return  EdgeInsets.all(8);
-    if (screenWidth < 600) return  EdgeInsets.all(12);
-    if (screenWidth < 900) return  EdgeInsets.all(16);
-    return  EdgeInsets.all(20);
+    if (screenWidth < 350) return EdgeInsets.all(8);
+    if (screenWidth < 600) return EdgeInsets.all(12);
+    if (screenWidth < 900) return EdgeInsets.all(16);
+    return EdgeInsets.all(20);
   }
 
   double _calculateMaxWidth(double screenWidth) {
@@ -192,7 +192,6 @@ class UProductImageSlider extends StatelessWidget {
       if (screenWidth < 600) return screenWidth * 0.65;
       return screenWidth * 0.6;
     } else {
-      // Landscape mode
       if (screenWidth < 600) return screenWidth * 0.4;
       if (screenWidth < 900) return screenWidth * 0.35;
       return screenWidth * 0.3;
@@ -206,7 +205,6 @@ class UProductImageSlider extends StatelessWidget {
       if (screenHeight < 900) return screenHeight * 0.5;
       return screenHeight * 0.55;
     } else {
-      // Landscape mode
       if (screenHeight < 500) return screenHeight * 0.6;
       if (screenHeight < 700) return screenHeight * 0.65;
       return screenHeight * 0.7;
@@ -255,15 +253,17 @@ class UProductImageSlider extends StatelessWidget {
   }
 
   Widget _buildZoomControlButton(
-      BuildContext context,
-      IconData icon,
-      VoidCallback onPressed,
-      double screenWidth,
-      ) {
+    BuildContext context,
+    IconData icon,
+    VoidCallback onPressed,
+    double screenWidth,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.black54,
-        borderRadius: BorderRadius.circular(_calculateBorderRadius(screenWidth)),
+        borderRadius: BorderRadius.circular(
+          _calculateBorderRadius(screenWidth),
+        ),
       ),
       child: IconButton(
         icon: Icon(
@@ -277,14 +277,11 @@ class UProductImageSlider extends StatelessWidget {
     );
   }
 
-// Optional zoom functionality
   void _zoomIn() {
     // Implement zoom in functionality
-    // You can use a controller to manage zoom state
   }
 
   void _zoomOut() {
     // Implement zoom out functionality
-    // You can use a controller to manage zoom state
   }
 }

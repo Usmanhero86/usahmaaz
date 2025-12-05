@@ -8,7 +8,6 @@ class UPrimaryHeaderContainer extends StatelessWidget {
 
   final Widget child;
 
-
   @override
   Widget build(BuildContext context) {
     return UCurvedEdgeWidget(
@@ -19,15 +18,25 @@ class UPrimaryHeaderContainer extends StatelessWidget {
           child: Stack(
             children: [
               // Background Custom Shapes
-
-              Positioned(top: -150, right: -150,
-                  child: UCircularContainer(backgroundColor: UColors.textWhite.withOpacity(0.1))),
-              Positioned(top: 100, right: -300,
-                  child: UCircularContainer(backgroundColor: UColors.textWhite.withOpacity(0.1))),
-                    child,
+              Positioned(
+                top: -150,
+                right: -150,
+                child: UCircularContainer(
+                  backgroundColor: UColors.textWhite.withValues(alpha: 0.1),
+                ),
+              ),
+              Positioned(
+                top: 100,
+                right: -300,
+                child: UCircularContainer(
+                  backgroundColor: UColors.textWhite.withValues(alpha: 0.1),
+                ),
+              ),
+              child,
             ],
           ),
         ),
-      ),);
+      ),
+    );
   }
 }

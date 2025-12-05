@@ -1,59 +1,77 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import '../controllers/admin_auth_controller.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
-   AdminDashboardScreen({super.key});
-
-  final AdminAuthController authController = Get.find<AdminAuthController>();
+  const AdminDashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Admin Dashboard'),
+        title: const Text('Admin Dashboard'),
         actions: [
           IconButton(
-            icon: Icon(Icons.person),
-            onPressed: () => Get.toNamed('/admin-profile'),
+            icon: const Icon(Icons.person),
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Admin profile coming soon')),
+              );
+            },
           ),
           IconButton(
-            icon: Icon(Icons.logout),
-            onPressed: () => authController.adminLogout(),
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              Navigator.pop(context);
+            },
           ),
         ],
       ),
       body: GridView.count(
         crossAxisCount: 2,
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: [
           _buildDashboardItem(
             context,
             'Products',
             Icons.shopping_bag,
             Colors.blue,
-                () => Get.toNamed('/product-management'),
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Product management coming soon')),
+              );
+            },
           ),
           _buildDashboardItem(
             context,
             'Brands',
             Icons.branding_watermark,
             Colors.green,
-                () => Get.toNamed('/brand-management'),
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Brand management coming soon')),
+              );
+            },
           ),
           _buildDashboardItem(
             context,
             'Orders',
             Icons.receipt,
             Colors.orange,
-                () {},
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Order management coming soon')),
+              );
+            },
           ),
           _buildDashboardItem(
             context,
             'Users',
             Icons.people,
             Colors.purple,
-                () {},
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('User management coming soon')),
+              );
+            },
           ),
         ],
       ),
@@ -61,12 +79,12 @@ class AdminDashboardScreen extends StatelessWidget {
   }
 
   Widget _buildDashboardItem(
-      BuildContext context,
-      String title,
-      IconData icon,
-      Color color,
-      VoidCallback onTap,
-      ) {
+    BuildContext context,
+    String title,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return Card(
       elevation: 2,
       child: InkWell(
@@ -75,7 +93,7 @@ class AdminDashboardScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 48, color: color),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(title, style: Theme.of(context).textTheme.headlineMedium),
           ],
         ),

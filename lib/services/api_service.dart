@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
-import '../features/authentication/personalisation/models/profile_model.dart';
+import 'package:http/http.dart' as _http;
 import '../features/authentication/personalisation/models/user/user_model.dart';
 import '../features/shop/models/brand_model.dart';
 import '../features/shop/models/order_model.dart';
@@ -26,62 +26,49 @@ class ApiService extends GetxService {
       return false;
     }
   }
+
   // Signup API function
-  Future<UserModel?> signup({required String fullName, required String email, required String password,}) async {
+// Add this method to your ApiService class
+  Future<UserModel?> signupWithCompleteData({required String fullName, required String email, required String password, required String userName, required String firstName,
+    required String lastName,
+    required String phoneNumber,
+    required String role,
+  }) async {
     try {
-      print('🔄 Attempting signup: $email');
-
-      final uri = Uri.parse('$baseUrl/auth/register');
-      final body = jsonEncode({
-        'fullName': fullName,
-        'email': email,
-        'password': password,
-        'role': 'customer',
-      });
-
-      final response = await http.post(uri, headers: headers, body: body);
-
-      print('🔍 API Response Status: ${response.statusCode}');
-      print('🔍 API Response Body: ${response.body}');
+      final response = await _http.post(
+        Uri.parse('$baseUrl/auth/register'),
+        body: {
+          'fullName': fullName,
+          'email': email,
+          'password': password,
+          'userName': userName,
+          'firstName': firstName,
+          'lastName': lastName,
+          'phoneNumber': phoneNumber,
+          'role': role,
+        },
+      );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        final Map<String, dynamic> responseData = jsonDecode(response.body);
+        final Map<String, dynamic> responseData = json.decode(response.body);
 
-        // Debug: Print the response structure
-        print('🔍 Response Data: $responseData');
-
-        final nameParts = fullName.split(' ');
-        final firstName = nameParts.isNotEmpty ? nameParts.first : '';
-        final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
-
+        // Create user model with ALL data
         return UserModel(
-          id: responseData['id'] ?? responseData['_id'] ?? '',
+          id: responseData['user']['_id'] ?? responseData['user']['id'] ?? '',
+          userName: userName,
+          email: email,
           firstName: firstName,
           lastName: lastName,
-          userName: email.split('@').first,
-          email: responseData['email'] ?? email,
-          phoneNumber: '',
-          profilePicture: '',
-          role: responseData['role'] ?? 'customer',
-          createdAt: responseData['createdAt'] ?? DateTime.now().toIso8601String(),
+          phoneNumber: phoneNumber,
+          profilePicture: responseData['user']['profilePicture'] ?? '',
+          role: role,
+          createdAt: responseData['user']['createdAt'] ?? DateTime.now().toIso8601String(),
         );
       } else {
-        // Handle JSON parsing for error response
-        try {
-          final errorData = jsonDecode(response.body);
-          final errorMessage = errorData['errors']?[0]?['msg'] ??
-              errorData['message'] ??
-              errorData['error'] ??
-              'Signup failed: ${response.statusCode}';
-          throw Exception(errorMessage);
-        } catch (jsonError) {
-          // If JSON parsing fails, use the raw response
-          throw Exception('Signup failed: ${response.statusCode} - ${response.body}');
-        }
+        throw Exception('Failed to register user: ${response.statusCode}');
       }
     } catch (e) {
-      print('❌ Signup API Error: $e');
-      throw Exception('Signup error: $e');
+      throw Exception('Network error: $e');
     }
   }
 // Login API function
@@ -132,6 +119,7 @@ class ApiService extends GetxService {
       throw Exception('Unable to login. Please check your credentials and try again.');
     }
   }
+
   // Get all products
   Future<List<ProductModel>> getProducts() async {
     try {
@@ -165,6 +153,7 @@ class ApiService extends GetxService {
       throw Exception('Unable to fetch products. Please try again.');
     }
   }
+
   // Get single product by ID
   Future<ProductModel> getProductById(String productId) async {
     try {
@@ -204,7 +193,6 @@ class ApiService extends GetxService {
       throw Exception('Unable to fetch category products.');
     }
   }
-
 
 // Get all brands
   Future<List<BrandModel>> getBrands() async {
@@ -286,23 +274,17 @@ class ApiService extends GetxService {
   }
 
   // Get all orders for a customer
-  Future<OrderResponse> getOrders({int page = 1, int limit = 10}) async {
+  Future<OrderResponse> getOrders() async {
     try {
-      print('🔄 Fetching orders... page: $page, limit: $limit');
+      print('🔄 Fetching orders... page:');
 
       final response = await http.get(
-        Uri.parse('$baseUrl/orders?page=$page&limit=$limit'), // Adjust endpoint if different
+        Uri.parse('$baseUrl/orders'),
         headers: headers,
       );
-
-      print('🔍 Orders API Response Status: ${response.statusCode}');
-      print('🔍 Orders API Response Body: ${response.body}');
-
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = jsonDecode(response.body);
         final OrderResponse orderResponse = OrderResponse.fromJson(responseData);
-
-        print('✅ Fetched ${orderResponse.orders.length} orders');
         return orderResponse;
       } else {
         final errorData = jsonDecode(response.body);
@@ -495,14 +477,7 @@ class ApiService extends GetxService {
 
 
 // Create product with Cloudinary image URLs
-  Future<ProductModel?> createProductWithImages({
-    required String productName,
-    required double cost,
-    required String description,
-    required String ownerId,
-    required List<String> imageUrls,
-    String stockStatus = 'in-stock',
-  }) async {
+  Future<ProductModel?> createProductWithImages({required String productName, required double cost, required String description, required String ownerId, required List<String> imageUrls, String stockStatus = 'in-stock',}) async {
     try {
       print('🔄 Creating product with Cloudinary images...');
 
@@ -536,14 +511,7 @@ class ApiService extends GetxService {
   }
 
 // Update product with new images
-  Future<ProductModel?> updateProductWithImages({
-    required String productId,
-    required String productName,
-    required double cost,
-    required String description,
-    required List<String> imageUrls,
-    String stockStatus = 'in-stock',
-  }) async {
+  Future<ProductModel?> updateProductWithImages({required String productId, required String productName, required double cost, required String description, required List<String> imageUrls, String stockStatus = 'in-stock',}) async {
     try {
       final response = await http.put(
         Uri.parse('$baseUrl/products/$productId'),
@@ -568,7 +536,6 @@ class ApiService extends GetxService {
       throw Exception('Unable to update product. Please try again.');
     }
   }
-
 
 // Get user profile
   Future<UserModel> getProfile() async {

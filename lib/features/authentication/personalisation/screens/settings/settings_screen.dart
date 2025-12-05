@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:usahmaaz/features/shop/screens/cart/cart_screen.dart';
 import '../../../../../common/widget/appbar/u_app_bar.dart';
 import '../../../../../common/widget/custom_shapes/containers/primary_header_container.dart';
 import '../../../../../common/widget/list_tile/settings_menu_file.dart';
 import '../../../../../common/widget/list_tile/u_user_profile_tile.dart';
 import '../../../../../common/widget/texts/section_heading.dart';
 import '../../../../../utils/constants/sizes.dart';
-import '../../../../authentication/personalisation/controllers/profile_controller.dart';
+import '../../../../../providers/profile_provider.dart';
+import '../../../../../features/authentication/screens/login/login_screen.dart';
 import '../../../../shop/screens/order/order_screen.dart';
 import '../address/user_address_screen.dart';
 
@@ -16,8 +18,6 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profileController = Get.find<ProfileController>();
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -58,19 +58,34 @@ class SettingsScreen extends StatelessWidget {
                     icon: Iconsax.safe_home,
                     title: "My Address",
                     subtitle: "Set shopping delivery address",
-                    onTap: () => Get.to(() => UserAddressScreen()),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => UserAddressScreen()),
+                      );
+                    },
                   ),
                   SettingsMenuFile(
                     icon: Iconsax.shopping_cart,
                     title: "My Cart",
                     subtitle: "Add, remove products and move to checkout",
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => CartScreen()),
+                      );
+                    },
                   ),
                   SettingsMenuFile(
                     icon: Iconsax.bag_tick,
                     title: "My Orders",
                     subtitle: "In progress and Completed Orders",
-                    onTap: ()=> Get.to(()=>OrderScreen()),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => OrderScreen()),
+                      );
+                    },
                   ),
                   SettingsMenuFile(
                     icon: Iconsax.bank,
@@ -134,7 +149,7 @@ class SettingsScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
-                      onPressed: () => _showLogoutDialog(context, profileController),
+                      onPressed: () => _showLogoutDialog(context),
                       child: Text('Log out'),
                     ),
                   ),
@@ -148,35 +163,45 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  void _showLogoutDialog(BuildContext context, ProfileController controller) {
-    Get.defaultDialog(
-      title: 'Logout',
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.logout, color: Colors.orange, size: 50),
-          SizedBox(height: USizes.spaceBtnItems),
-          Text(
-            'Are you sure you want to logout?',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16),
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: Text('Logout'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.logout, color: Colors.orange, size: 50),
+              SizedBox(height: USizes.spaceBtnItems),
+              Text(
+                'Are you sure you want to logout?',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
+              ),
+            ],
           ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Get.back(),
-          child: Text('Cancel'),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            controller.logout();
-            Get.back();
-          },
-          style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-          child: Text('Logout'),
-        ),
-      ],
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                context.read<ProfileProvider>().logout();
+                Navigator.pop(dialogContext); // Close dialog
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => LoginScreen()),
+                  (_) => false,
+                );
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+              child: Text('Logout'),
+            ),
+          ],
+        );
+      },
     );
   }
 }

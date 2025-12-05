@@ -5,7 +5,6 @@ import '../../../../../../utils/constants/colors.dart';
 import '../../../../../../utils/constants/image_strings.dart';
 import '../../../../../../utils/helpers/helper_functions.dart';
 
-
 class BillingPaymentSection extends StatelessWidget {
   const BillingPaymentSection({super.key});
 

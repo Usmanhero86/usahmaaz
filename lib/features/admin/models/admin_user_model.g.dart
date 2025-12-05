@@ -1,10 +1,7 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'admin_user_model.dart';
 
-// **************************************************************************
 // JsonSerializableGenerator
-// **************************************************************************
+
 
 AdminUser _$AdminUserFromJson(Map<String, dynamic> json) => AdminUser(
   id: json['_id'] as String,

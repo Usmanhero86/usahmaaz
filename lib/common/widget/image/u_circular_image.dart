@@ -15,12 +15,13 @@ class UCircularImage extends StatelessWidget {
     this.padding = USizes.sm,
     this.isNetworkImage = false,
   });
+
   final BoxFit? fit;
   final String image;
   final bool isNetworkImage;
   final double width, height, padding;
   final Color? overlayColor;
-  final  Color?  backgroundColor;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +31,20 @@ class UCircularImage extends StatelessWidget {
       height: height,
       padding: EdgeInsets.all(padding),
       decoration: BoxDecoration(
-          color: backgroundColor ??(dark ? UColors.black : UColors.white),
-          borderRadius: BorderRadius.circular(100)
+        color: backgroundColor ?? (dark ? UColors.black : UColors.white),
+        borderRadius: BorderRadius.circular(100), // Container border radius
       ),
-      child: Image(
-        image: isNetworkImage ? NetworkImage(image)
-        : AssetImage(image) as ImageProvider,
-        color: overlayColor,
-        fit: fit,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(100), // Image border radius - MUST match container
+        child: Image(
+          image: isNetworkImage
+              ? NetworkImage(image)
+              : AssetImage(image) as ImageProvider,
+          color: overlayColor,
+          fit: fit,
+          width: width - (padding * 2), // Adjust for padding
+          height: height - (padding * 2), // Adjust for padding
+        ),
       ),
     );
   }

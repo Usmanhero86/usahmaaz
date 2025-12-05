@@ -4,7 +4,10 @@ import '../../../../utils/helpers/helper_functions.dart';
 
 class OnBoardingPage extends StatelessWidget {
   const OnBoardingPage({
-    super.key, required this.image, required this.title, required this.subTitle,
+    super.key,
+    required this.image,
+    required this.title,
+    required this.subTitle,
   });
 
   final String image, title, subTitle;
@@ -16,20 +19,23 @@ class OnBoardingPage extends StatelessWidget {
       child: Column(
         children: [
           Image(
-            width: UHelperFunctions.screenWidth() * 0.8,
-            height: UHelperFunctions.screenHeight() * 0.6,
-            image: AssetImage(image)),
-      
-      
-            Text(title,
-            style: Theme.of(context).textTheme.headlineMedium,
-            textAlign: TextAlign.center,),
+            width: UHelperFunctions.screenWidth(context) * 0.8,
+            height: UHelperFunctions.screenHeight(context) * 0.6,
+            image: AssetImage(image),
+          ),
 
-            SizedBox(height: USizes.spaceBtnItems,),
-             Text(subTitle,
+          Text(
+            title,
+            style: Theme.of(context).textTheme.headlineMedium,
+            textAlign: TextAlign.center,
+          ),
+
+          SizedBox(height: USizes.spaceBtnItems),
+          Text(
+            subTitle,
             style: Theme.of(context).textTheme.bodyMedium,
-            textAlign: TextAlign.center,),
-      
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );

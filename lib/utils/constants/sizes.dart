@@ -30,9 +30,9 @@ static double imageThumbSize = 80;
 
 //Default spacing button section
 
-static double defaultSpace = 24.0;
-static double spaceBtnItems = 16.0;
-static double spaceBtnSections = 32.0;
+static const double defaultSpace = 24.0;
+static const double spaceBtnItems = 16.0;
+static const double spaceBtnSections = 32.0;
 
 //Border radius
 static double borderRadiusSm = 4.0;

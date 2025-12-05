@@ -64,7 +64,7 @@ class UserReviewCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                Text('Saadatu Store', style: Theme.of(context).textTheme.titleMedium),
+                Text('USAHMAAZ Stores', style: Theme.of(context).textTheme.titleMedium),
                 Text('30 July, 2025', style: Theme.of(context).textTheme.bodyMedium),
               ],
               ),

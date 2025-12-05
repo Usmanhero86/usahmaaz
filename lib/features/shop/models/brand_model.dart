@@ -15,37 +15,49 @@ class BrandModel {
   @JsonKey(name: '__v')
   final int version;
 
+  // Add productsCount field
+  @JsonKey(includeToJson: false, includeFromJson: false)
+  final int? productsCount;
+
   BrandModel({
     required this.id,
     required this.name,
     required this.createdAt,
     required this.updatedAt,
     required this.version,
+    this.productsCount,
   });
 
-  String get image {
-    final brandImages = {
-      'Nikes': 'assets/images/brands/nike.png',
-      'ADDIDAS': 'assets/images/brands/adidas.png',
-      'hpp': 'assets/images/brands/hp.png',
-      'dell': 'assets/images/brands/dell.png',
-    };
-    return brandImages[name] ?? 'assets/images/brands/default.png';
+  // CopyWith method for updating productsCount
+  BrandModel copyWith({
+    String? id,
+    String? name,
+    String? createdAt,
+    String? updatedAt,
+    int? version,
+    int? productsCount,
+  }) {
+    return BrandModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      version: version ?? this.version,
+      productsCount: productsCount ?? this.productsCount,
+    );
   }
 
-  int get productsCount {
-    final productCounts = {
-      'Nikes': 27,
-      'ADDIDAS': 18,
-      'hpp': 15,
-      'dell': 22,
-    };
-    return productCounts[name] ?? 10;
+  // Since we're using actual product images from the API,
+  // we don't need the image getter anymore for the promo slider
+  // But we keep it for other parts of the app that might need it
+  String get image {
+    // Simple placeholder based on brand name
+    final encodedName = Uri.encodeComponent(name);
+    return 'https://via.placeholder.com/300x200/6F42C1/FFFFFF?text=$encodedName';
   }
 
   bool get isVerified => true;
 
-  // Use code generation instead of manual implementation
   factory BrandModel.fromJson(Map<String, dynamic> json) {
     return BrandModel(
       id: json['_id'] as String? ?? '',

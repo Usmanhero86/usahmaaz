@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import '../../../../common/styles/spacing_style.dart';
 import '../../../../common/widget/login_signup/u_form_divider.dart';
 import '../../../../common/widget/login_signup/u_social_button.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/constants/text_strings.dart';
+import '../../../../providers/login_provider.dart';
 import '../widgets/u_login_form.dart';
 import '../widgets/u_login_header.dart';
 
@@ -17,6 +18,14 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<LoginProvider>().init();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
@@ -24,18 +33,18 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: USpacingStyle.paddingWithAppBarHeight,
           child: Column(
             children: [
-              ULoginHeader(),
+              const ULoginHeader(),
 
               //Form
-              ULoginForm(),
+              const ULoginForm(),
 
               //DIVIDER
-              UFormDivider( dividerText: UText.orSignInWith.capitalize!,),
+              UFormDivider(dividerText: UText.orSignInWith.toUpperCase()),
 
-              SizedBox(height: USizes.spaceBtnSections),
+              const SizedBox(height: USizes.spaceBtnSections),
 
               //FOOTER
-              USocialButton()
+              const USocialButton(),
             ],
           ),
         ),
@@ -43,4 +52,3 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-

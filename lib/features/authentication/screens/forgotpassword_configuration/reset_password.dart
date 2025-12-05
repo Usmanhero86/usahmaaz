@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../../../../utils/constants/image_strings.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/constants/text_strings.dart';
@@ -15,46 +14,74 @@ class ResetPassword extends StatelessWidget {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         actions: [
-          IconButton(onPressed: ()=> Get.back(),
-              icon: Icon(CupertinoIcons.clear))
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(CupertinoIcons.clear),
+          ),
         ],
       ),
       body: SingleChildScrollView(
-        child: Padding(padding: EdgeInsets.all(USizes.defaultSpace),
-        child: Column(
-          children: [
-            // Image
-            Image(image: AssetImage(UImages.deliveredEmailIllustration),
-                width: UHelperFunctions.screenWidth() * 0.6),
-            SizedBox(height: USizes.spaceBtnSections),
+        child: Padding(
+          padding: const EdgeInsets.all(USizes.defaultSpace),
+          child: Column(
+            children: [
+              // Image
+              Image(
+                image: AssetImage(UImages.deliveredEmailIllustration),
+                width: UHelperFunctions.screenWidth(context) * 0.6,
+              ),
+              const SizedBox(height: USizes.spaceBtnSections),
 
-            // Title and Subtitle
-            Text(UText.changeYourPasswordTitle,
+              // Title and Subtitle
+              Text(
+                UText.changeYourPasswordTitle,
                 style: Theme.of(context).textTheme.headlineMedium,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems),
-            Text('support@mataafasaha.com',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: USizes.spaceBtnItems),
+              Text(
+                'support@mataafasaha.com',
                 style: Theme.of(context).textTheme.labelLarge,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems),
-            Text(UText.changeYourPasswordSubTitle,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: USizes.spaceBtnItems),
+              Text(
+                UText.changeYourPasswordSubTitle,
                 style: Theme.of(context).textTheme.labelMedium,
-                textAlign: TextAlign.center),
-            SizedBox(height: USizes.spaceBtnItems),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: USizes.spaceBtnItems),
 
-            // Button
-            SizedBox(width: double.infinity, child: ElevatedButton(
-                onPressed: (){},
-                child: Text(UText.done))),
+              // Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(UText.done),
+                ),
+              ),
 
-            SizedBox(height: USizes.spaceBtnItems),
+              const SizedBox(height: USizes.spaceBtnItems),
 
-            // Button
-            SizedBox(width: double.infinity, child: TextButton(
-                onPressed: (){},
-                child: Text(UText.resendEmail))),
-          ],
-        ),),
+              // Button
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Resend email functionality coming soon'),
+                      ),
+                    );
+                  },
+                  child: Text(UText.resendEmail),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -47,6 +47,9 @@ static String onBoardingImage3 = 'assets/animations/slde.png';
   static String promo2 = 'assets/images/promo2.jpeg';
   static String sport = 'assets/images/sportIcon.jpeg';
   static String toy = 'assets/images/toyIcon.jpeg';
+  static String bed = 'assets/images/brands/bed14.jpeg';
+  static String cap = 'assets/images/brands/c15.jpeg';
+  static String incense = 'assets/images/brands/i7.jpeg';
 
 
   // --- Shoes

@@ -31,18 +31,21 @@ class UCircularIcon extends StatelessWidget {
     final bool dark = UHelperFunctions.isDarkMode(context);
     final Color iconColor = isPressed ? pressedColor : defaultColor;
     return Container(
-      width: width,
-      height: height,
+      width: 40,
+      height: 40,
       decoration: BoxDecoration(
         color: backgroundColor != null
             ? backgroundColor!
-            : dark ? Colors.black.withOpacity(0.9)
-            : Colors.white.withOpacity(0.9),
+            : dark
+            ? Colors.black.withValues(alpha: 0.9)
+            : Colors.white.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(100),
       ),
-      child: IconButton(
-        onPressed: onPressed,
-        icon: Icon(icon, color: iconColor, size: size),
+      child: Center(
+        child: IconButton(
+          onPressed: onPressed,
+          icon: Icon(icon, color: iconColor, size: size),
+        ),
       ),
     );
   }
